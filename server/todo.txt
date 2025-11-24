@@ -1,0 +1,24 @@
+PROJECTS
+| Route                | Méthode | Description                                  | Paramètres Body | Réponse attendue  |
+| -------------------- | ------- | -------------------------------------------- | --------------- | ----------------- |
+| /api/v1/projects     | GET     | Lister les projets de l’utilisateur connecté | -               | [projects]        |
+| /api/v1/projects     | POST    | Créer un nouveau projet                      | { name }        | { project }       |
+| /api/v1/projects/:id | PUT     | Modifier un projet (ex. renommer)            | { name }        | { project }       |
+| /api/v1/projects/:id | DELETE  | Supprimer un projet                          | -               | { success: true } |
+
+USER IN PROJECTS
+| Route                              | Méthode | Description                                          | Paramètres Body       | Réponse attendue  |
+| ---------------------------------- | ------- | ---------------------------------------------------- | --------------------- | ----------------- |
+| /api/v1/projects/:id/users         | GET     | Lister utilisateurs affectés à un projet             | -                     | [users]           |
+| /api/v1/projects/:id/users         | POST    | Inviter un utilisateur par email pour un projet      | { email, permission } | { invitation }    |
+| /api/v1/projects/:id/users/:userId | PUT     | Modifier permissions d’un utilisateur dans un projet | { permission }        | { user }          |
+| /api/v1/projects/:id/users/:userId | DELETE  | Retirer un utilisateur d’un projet                   | -                     | { success: true } |
+
+FILE PROJECTS
+| Route                              | Méthode | Description                                    | Paramètres Body      | Réponse attendue  |
+| ---------------------------------- | ------- | ---------------------------------------------- | -------------------- | ----------------- |
+| /api/v1/projects/:id/files         | GET     | Lister les fichiers d’un projet                | -                    | [files]           |
+| /api/v1/projects/:id/files         | POST    | Créer un fichier                               | { path, content }    | { file }          |
+| /api/v1/projects/:id/files/:fileId | PUT     | Modifier un fichier (contenu, chemin)          | { content, newPath } | { file }          |
+| /api/v1/projects/:id/files/:fileId | DELETE  | Supprimer un fichier                           | -                    | { success: true } |
+| /api/v1/projects/:id/files/move    | POST    | Déplacer un fichier (ancien chemin -> nouveau) | { oldPath, newPath } | { success: true } |
