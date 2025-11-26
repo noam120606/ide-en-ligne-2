@@ -9,7 +9,7 @@ function loadVersion(filePath) {
         const fullPath = path.join(filePath, file);
         const stat = fs.statSync(fullPath);
         if (stat.isDirectory()) {
-            const subRouter = loadVersion(path.join(filePath, file));
+            const subRouter = loadVersion(fullPath);
             router.use(`/${file}`, subRouter);
         } else if (stat.isFile() && file.endsWith('.js')) {
             const routeRouter = require(fullPath);
