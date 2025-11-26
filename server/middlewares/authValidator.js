@@ -5,6 +5,7 @@ module.exports = async (req, res, next) => {
     if (!req.headers?.authorization) return next();
 
     if (!req.headers.authorization.startsWith('Bearer ')) return unauth(req, res);
+    
     if (!req.session.user) return unauth(req, res);
     const token = req.headers.authorization.split(' ')[1];
     if (!token) return unauth(req, res);

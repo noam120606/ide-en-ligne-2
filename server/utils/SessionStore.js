@@ -24,10 +24,8 @@ class SessionStore extends session.Store {
         .catch(err => callback(err));
     }
 
-    destroy(sid, callback) {
-        this.db.query('DELETE FROM sessions WHERE sid = ?', [sid])
-        .then(() => callback(null))
-        .catch(err => callback(err));
+    destroy(sid) {
+        this.db.query('DELETE FROM sessions WHERE sid = ?', [sid]);
     }
 }
 
